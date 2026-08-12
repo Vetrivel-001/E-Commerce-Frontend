@@ -414,7 +414,7 @@ function injectMobileMenu() {
         menu.innerHTML =
             '<div class="mobile-menu-head"><img src="img/LOGO1.png" alt="VR-TECH">' +
             '<button type="button" class="mobile-menu-close" id="mobile-menu-close" aria-label="Close menu">×</button></div>' +
-            '<a href="Home.html">Home</a>' +
+            '<a href="index.html">Home</a>' +
             '<a href="Mobiles.html">Mobiles</a>' +
             '<a href="Laptops.html">Laptops</a>' +
             '<a href="Watch.html">Watches</a>' +
@@ -491,12 +491,12 @@ function initSearch() {
 
 // Set the active nav link (desktop + mobile menu) based on the current page
 function setActiveNav() {
-    var path = (location.pathname.split("/").pop() || "Home.html").toLowerCase();
+    var path = (location.pathname.split("/").pop() || "index.html").toLowerCase();
     var activeHrefs = [];
     var first = path.split("?")[0];
 
-    if (first === "home.html") {
-        activeHrefs = ["home.html"];
+    if (first === "index.html") {
+        activeHrefs = ["index.html"];
     } else if (first === "wishlist.html") {
         activeHrefs = ["wishlist.html"];
     } else if (first === "cart.html" || first === "checkout.html" || first === "confirmation.html") {
