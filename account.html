@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account - VR-TECH</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="icon" href="img/LOGO1.png">
+    <link rel="stylesheet" href="css/pages.css?v=msok1nd8">
+    <link rel="stylesheet" href="css/common.css?v=msowg3ev">
+
+</head>
+
+<body id="top">
+
+    <!-- NAV-BAR -->
+    <div class="nav">
+        <nav>
+            <div class="nav-left">
+                <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+
+                <a class="brand" href="Home.html">
+                    <img src="img/LOGO1.png" alt="VR-TECH logo">
+                    <h1>VR-TECH</h1>
+                </a>
+            </div>
+
+            <div class="search-wrap">
+                <input id="sr" type="text" placeholder="Search for products, brands and more" aria-label="Search">
+                <button type="button" id="search-clear" aria-label="Clear search" hidden>×</button>
+            </div>
+
+            <div id="iconnames">
+<div class="iname">
+                    <a href="Home.html" class="iname-link" id="home"><i class="fa-solid fa-house"></i><span>HOME</span></a>
+                </div>
+
+<div class="iname">
+                    <a href="search.html" class="iname-link"><i class="fa-solid fa-magnifying-glass"></i><span>SHOP</span></a>
+                </div>
+
+<div class="iname">
+                    <a href="wishlist.html" class="iname-link"><i class="fa-solid fa-heart"></i><span>WISHLIST</span><span id="wishlist-badge" class="badge" hidden></span></a>
+                </div>
+
+<div class="iname">
+                    <a href="Cart.html" class="iname-link"><i class="fa-solid fa-cart-arrow-down"></i><span>CART</span><span id="cart-badge" class="badge" hidden></span></a>
+                </div>
+
+<div class="iname">
+                    <a href="login.html" class="iname-link" id="login-link"><i class="fa-solid fa-arrow-right-to-bracket" id="login-link-icon"></i><span id="login-label">LOGIN</span></a>
+                </div>
+
+<div class="iname">
+                    <a href="account.html" class="iname-link" id="account-link"><i class="fa-solid fa-user"></i><span id="account-label">PROFILE</span></a>
+                </div>
+        </div>
+    </nav>
+    </div>
+
+    <main class="page">
+
+        <div class="breadcrumb">
+            <a href="Home.html">Home</a> <span> / </span> <span>My Account</span>
+        </div>
+
+        <div id="account-login-prompt" class="empty-state" style="display:none;">
+            <div class="empty-icon">🙁</div>
+            <h2>You are not logged in</h2>
+            <p>Login to view your profile, orders and wishlist.</p>
+            <a href="login.html" class="btn btn-primary">Login</a>
+            <a href="register.html" class="btn btn-outline" style="margin-left:10px;">Create Account</a>
+        </div>
+
+        <div class="account-layout" id="account-layout" style="display:none;">
+
+            <aside class="account-side">
+                <ul class="account-menu">
+                    <li><a href="account.html" class="active">Profile</a></li>
+                    <li><a href="orders.html">My Orders</a></li>
+                    <li><a href="wishlist.html">My Wishlist</a></li>
+                    <li><button type="button" class="btn btn-block" id="logout-btn"
+                            style="margin-top:10px;">Logout</button></li>
+                </ul>
+            </aside>
+
+            <div class="account-content">
+                <h2 id="account-greeting">Welcome</h2>
+
+                <div class="profile-info" id="profile-info">
+                    <p><strong>Full Name</strong><span id="pf-name">-</span></p>
+                    <p><strong>Email</strong><span id="pf-email">-</span></p>
+                    <p><strong>Mobile</strong><span id="pf-phone">-</span></p>
+                    <p><strong>Member Since</strong><span id="pf-since">-</span></p>
+                </div>
+
+                <div style="margin-top:24px;">
+                    <h3 style="margin-bottom:14px;">Edit Profile</h3>
+                    <form id="profile-form" novalidate>
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="edit-name">Full Name</label>
+                                <input type="text" id="edit-name" autocomplete="name">
+                                <span class="field-error"></span>
+                            </div>
+                            <div class="field">
+                                <label for="edit-phone">Mobile Number</label>
+                                <input type="tel" id="edit-phone" autocomplete="tel">
+                                <span class="field-error"></span>
+                            </div>
+                            <div class="field">
+                                <label for="edit-email">Email</label>
+                                <input type="email" id="edit-email" autocomplete="email">
+                                <span class="field-error"></span>
+                            </div>
+                            <div class="field">
+                                <label for="edit-password">New Password (optional)</label>
+                                <input type="password" id="edit-password" autocomplete="new-password">
+                                <span class="field-error"></span>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </form>
+                </div>
+
+                <div style="margin-top:24px;">
+                    <h3 style="margin-bottom:10px;">Quick actions</h3>
+                    <div class="wishlist-item-actions">
+                        <a href="orders.html" class="btn btn-outline">View Orders</a>
+                        <a href="wishlist.html" class="btn btn-outline">View Wishlist</a>
+                        <a href="search.html" class="btn btn-primary">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- BACK-TO-TOP -->
+    <div id="btt">
+        <a href="#top">BACK TO TOP</a>
+    </div>
+
+    <!-- FOOTER -->
+        <!-- FOOTER -->
+    <footer>
+        <div class="f" id="frst">
+            <a class="foot-brand" href="Home.html">
+                <img src="img/LOGO1.png" alt="VR-TECH logo">
+                <h2>VR-TECH</h2>
+            </a>
+            <p id="cons">
+                <span class="spa">Your one-stop destination for premium</span> <br>
+                <span class="spa">electronics. Quality products, competitive</span><br>
+                <span>prices, exceptional service.</span>
+            </p>
+            <div id="connects">
+                <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+            </div>
+        </div>
+
+        <div class="f">
+            <h3 class="fh">Shop</h3>
+            <ul>
+                <li><a class="foot" href="Mobiles.html">Mobiles</a></li>
+                <li><a class="foot" href="Laptops.html">Laptops</a></li>
+                <li><a class="foot" href="Watch.html">Watches</a></li>
+                <li><a class="foot" href="Headphones.html">Headphones</a></li>
+                <li><a class="foot" href="Gadgets.html">Gadgets</a></li>
+            </ul>
+        </div>
+
+        <div class="f">
+            <h3 class="fh">Quick Links</h3>
+            <ul>
+                <li><a class="foot" href="search.html">All Products</a></li>
+                <li><a class="foot" href="wishlist.html">Wishlist</a></li>
+                <li><a class="foot" href="Cart.html">Cart</a></li>
+                <li><a class="foot" href="orders.html">Your Orders</a></li>
+                <li><a class="foot" href="account.html">Your Account</a></li>
+            </ul>
+        </div>
+
+        <div class="f">
+            <h3 class="fh">Get to Know Us</h3>
+            <ul>
+                <li><a class="foot" href="#">About VR-TECH</a></li>
+                <li><a class="foot" href="#">Careers</a></li>
+                <li><a class="foot" href="#">Press Releases</a></li>
+                <li><a class="foot" href="#">VR-Science</a></li>
+            </ul>
+        </div>
+
+        <div class="f foot-news">
+            <h3 class="fh">Stay in the Loop</h3>
+            <p>Subscribe for exclusive deals, new arrivals and tech tips.</p>
+            <form class="newsletter-form" onsubmit="event.preventDefault(); this.querySelector('input').value=''; showToast('Subscribed! Watch your inbox for deals');">
+                <input type="email" placeholder="Enter your email" aria-label="Email for newsletter">
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </footer>
+
+    <!-- COPYRIGHT -->
+    <div id="last">
+        <p>© 2026 VR-TECH. All rights reserved.</p>
+        <div class="pay-row" aria-label="Accepted payment methods">
+            <i class="fa-brands fa-cc-visa"></i>
+            <i class="fa-brands fa-cc-mastercard"></i>
+            <i class="fa-brands fa-cc-amex"></i>
+            <i class="fa-brands fa-cc-paypal"></i>
+            <i class="fa-brands fa-cc-diners-club"></i>
+        </div>
+    </div>
+
+    <script src="js/data.js?v=msoolson"></script>
+    <script src="js/app.js?v=msq00qnt"></script>
+    <script src="js/account.js?v=mspx3qsb"></script>
+</body>
+
+</html>

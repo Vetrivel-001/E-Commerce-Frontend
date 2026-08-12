@@ -1,0 +1,341 @@
+/* ============================================================
+   VR-TECH - Home Page Styles
+   Hero, brand slider and category shelves.
+   Global styles (header/footer/buttons/cards) live in common.css.
+   ============================================================ */
+
+/* ---------- Hero ---------- */
+#bg-video {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--primary);
+}
+
+#bg-video video {
+    display: block;
+    width: 100%;
+    height: min(78vh, 680px);
+    object-fit: cover;
+    opacity: 0.75;
+}
+
+/* Subtle overlay on top of the video */
+#bg-video::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(11, 18, 32, 0.55) 0%, rgba(11, 18, 32, 0.35) 50%, rgba(11, 18, 32, 0.75) 100%);
+    pointer-events: none;
+}
+
+#wcpart {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: min(78vh, 680px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    color: #fff;
+    z-index: 2;
+}
+
+#wch1 {
+    font-size: clamp(34px, 6vw, 72px);
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
+}
+
+#vrcolor {
+    color: #F59E0B;
+}
+
+#wch3 {
+    font-size: clamp(15px, 2vw, 20px);
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-top: 14px;
+    color: #E2E8F0;
+}
+
+#wcp {
+    margin: 10px 0 0;
+    font-size: clamp(15px, 2vw, 18px);
+    color: #94A3B8;
+}
+
+#wcpart .hero-cta {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 32px;
+}
+
+/* Shop Now + Explore Products buttons */
+#wcb {
+    padding: 14px 34px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: inherit;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    background-color: var(--accent);
+    color: #fff;
+    box-shadow: 0 10px 30px rgba(37, 99, 235, 0.35);
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#wcb:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 34px rgba(37, 99, 235, 0.45);
+}
+
+#explore-btn {
+    padding: 14px 34px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: inherit;
+    border: 1.5px solid rgba(255, 255, 255, 0.5);
+    border-radius: 12px;
+    cursor: pointer;
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    text-decoration: none;
+    backdrop-filter: blur(6px);
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+#explore-btn:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+    border-color: #fff;
+    transform: translateY(-2px);
+}
+
+/* ---------- Brand slider ---------- */
+.slider {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    padding: 34px 0;
+    background-color: var(--card);
+    border-bottom: 1px solid var(--border);
+}
+
+.slider .slider-head {
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 20px;
+    font-weight: 600;
+}
+
+.slide-track {
+    display: flex;
+    gap: 18px;
+    width: max-content;
+    animation: scroll 28s linear infinite;
+}
+
+.slide-track:hover {
+    animation-play-state: paused;
+}
+
+.card {
+    width: min(300px, 32vw);
+    height: 200px;
+    border-radius: 14px;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: #fff;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card-hover);
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 10px;
+}
+
+@keyframes scroll {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* ---------- Category shelves ---------- */
+#pr {
+    padding: 10px 0 40px;
+}
+
+.pro-bunch {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    margin: 28px auto;
+    padding: 22px 0 26px;
+    max-width: 1440px;
+    width: calc(100% - 48px);
+}
+
+/* .pro-bunch {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0 0 26px;
+    max-width: none;
+    width: 100%;
+} */
+
+.title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 0 24px 14px;
+}
+
+.title .models {
+    font-size: clamp(20px, 2.6vw, 26px);
+    font-weight: 700;
+    color: var(--text);
+}
+
+.title p {
+    margin: 0;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.title p a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.title p a:hover {
+    text-decoration: underline;
+}
+
+/* Horizontal scrolling shelf */
+#pr .pbunch,
+.pro-bunch .pbunch {
+    display: flex;
+    overflow-x: auto;
+    gap: 18px;
+    padding: 6px 24px 8px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    max-width: none;
+    margin: 0;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+#pr .pbunch::-webkit-scrollbar,
+.pro-bunch .pbunch::-webkit-scrollbar {
+    display: none;
+}
+
+.pro-bunch .pbunch .product-card {
+    flex: 0 0 250px;
+    width: 250px;
+    scroll-snap-align: start;
+}
+
+.pro-bunch .pbunch .product-card .m {
+    max-height: 130px;
+}
+
+/* ---------- Back to top (inherits common.css) ---------- */
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+    #bg-video video {
+        height: 70vh;
+    }
+
+    #wcpart {
+        height: 70vh;
+    }
+
+    #wch1 {
+        font-size: clamp(30px, 8vw, 46px);
+    }
+
+    .pro-bunch {
+        width: calc(100% - 24px);
+        margin: 20px auto;
+        padding: 18px 0 20px;
+    }
+
+    .pro-bunch .pbunch {
+        padding: 6px 16px 8px;
+        gap: 14px;
+    }
+
+    .pro-bunch .pbunch .product-card {
+        flex: 0 0 220px;
+        width: 220px;
+    }
+
+    .title {
+        padding: 0 16px 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    #bg-video video {
+        height: 64vh;
+    }
+
+    #wcpart {
+        height: 64vh;
+        justify-content: flex-start;
+        padding-top: 14vh;
+    }
+
+    #wch3 {
+        letter-spacing: 2px;
+    }
+
+    .pro-bunch .pbunch .product-card {
+        flex: 0 0 178px;
+        width: 178px;
+    }
+
+    .slider {
+        padding: 24px 0;
+    }
+
+    .card {
+        width: 130px;
+        height: 70px;
+    }
+}

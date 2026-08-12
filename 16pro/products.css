@@ -1,0 +1,348 @@
+* {
+    margin: 0px;
+    padding: 0px;
+    font-family: 'Times New Roman', Times, serif;
+}
+html{
+    scroll-behavior: smooth;
+}
+
+/* NAV-BAR */
+
+.iname {
+    margin-right: 25px;
+    text-align: center;
+}
+
+#iconnames {
+    margin-right: 25px;
+    display: flex;
+}
+
+i {
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+#home {
+    border-bottom: 2px solid white;
+}
+
+.iname:hover {
+    border-bottom: 2px solid white;
+}
+
+a {
+    text-decoration: none;
+    color: white;
+    cursor: pointer;
+
+}
+
+nav {
+    display: flex;
+    justify-content: space-around;
+    /* background: linear-gradient(90deg, #1E3A5F, #3B82F6); */
+    background-color: #12161d;
+    color: white;
+    padding: 25px;
+    position: fixed;
+    width: 100%;
+
+}
+
+.nav {
+    position: sticky;
+    top: 0px;
+    z-index: 1;
+}
+
+
+
+/* SEARCH-BAR */
+
+#sr {
+    width: 500px;
+    height: 30px;
+    padding: 5px;
+    padding-left: 15px;
+    border-radius: 20px;
+    color: white;
+    outline-color: #3b82f6;
+    border: none;
+    font-size: medium;
+    background-color: rgba(94, 89, 89, 0.859);
+
+}
+
+/* ------CONTENT----- */
+a {
+    text-decoration: none;
+    /* color: rgb(196, 191, 191); */
+    padding: 6px 3px;
+
+}
+/* FIRST-WHOLE-CONTENT */
+
+.whole {
+    display: flex;
+    margin: 20px;
+    margin-top: 30px;
+}
+
+.apple {
+    width: 50px;
+    margin: 5px;
+    border: 1px solid black;
+    border-radius: 6px;
+}
+
+ul {
+    margin-left: 20px;
+}
+
+/* h2,
+h3,
+p,
+h4 {
+    margin: 8px 0px;
+} */
+
+li {
+    padding: 5px;
+}
+
+.bpd {
+    padding: 5px;
+    padding-right: 30px;
+
+}
+
+/* CAROUSEL */
+
+#cs,
+.csimg {
+    width: 550px;
+    height: 650px;
+}
+
+#cs {
+    margin-right: 30px;
+}
+
+.b {
+    margin-bottom: 260px;
+}
+
+.b,
+#cs {
+    position: sticky;
+    top: 23px;
+}
+
+
+/* RIGHT-CONTENT */
+
+#right h2:hover {
+    color: #b72424;
+}
+
+del {
+    color: red
+}
+
+#right a {
+    text-decoration: none;
+}
+
+#storage h4{
+    display: inline;
+}
+
+
+
+/* --------SECOND-SECTION------- */
+#ssection {
+    display: flex;
+}
+
+#rate{
+    font-size: small;
+}
+
+td {
+    padding: 10px;
+    padding-right: 100px;
+
+}
+
+#pinfo tr {
+    border-bottom: 1px solid gray;
+
+}
+
+#pinfo,
+#pi {
+    margin-left: 20px;
+    width: 650px;
+}
+
+.pd {
+    width: 600px;
+    margin: 10px;
+    height: 450px;
+}
+
+#pimages {
+    text-align: center;
+    margin-top: 50px;
+}
+
+/* -----BUTTONS---- */
+/* BUY AND CART */
+
+#bn {
+    background-color: #3B82F6;
+    color: white;
+
+}
+
+#bn:hover {
+    background-color: #265eb8;
+}
+
+#ct {
+    background-color: #10b981;
+    color: white;
+}
+
+#ct:hover {
+    background-color: #0c9064;
+}
+
+#bcart button,
+#sn {
+    padding: 12px 20px;
+    margin: 10px 10px 10px 0;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* SIGN-IN */
+#sn {
+    background-color: #F97316;
+}
+
+#sn:hover {
+    background-color: #EA580C;
+    /* background-color: rgb(224, 224, 16); */
+}
+
+
+/* -------RECOMENDATIONS-------*/
+
+#rec {
+    text-align: center;
+    margin: 10px;
+    border-top: 1px solid gray;
+}
+#rec a{
+    text-decoration: none;
+}
+
+
+
+/* -----FOOTER------ */
+/* BACK-TO-TOP */
+#btt {
+    text-align: center;
+    padding: 10px;
+    background-color: #111827;
+    color: #9CA3AF;
+    font-size: medium;
+    margin-top: 10px;
+}
+#btt a{
+    text-decoration: none;
+    color: gray;
+}
+#btt a:hover{
+    color: white;
+}
+
+/* FOOTER-SECTION */
+
+footer {
+    display: flex;
+    justify-content: space-evenly;
+    padding: 50px;
+
+    /* background-color: #1F2937; */
+    background-color: #12161d;
+
+    color: #D1D5DB;
+}
+
+.foot {
+    text-decoration: none;
+    color: rgb(196, 191, 191);
+}
+
+.foot:hover {
+    color: white;
+}
+
+li {
+    list-style: none;
+    padding: 5px;
+}
+
+.fh {
+    padding-bottom: 10px;
+    color: #FFFFFF;
+}
+
+.spa {
+    padding-top: 20px;
+}
+
+#frst p {
+    margin-top: 15px;
+}
+
+#connects {
+    margin-top: 15px;
+}
+
+#connects a {
+    margin: 3px;
+}
+
+#connects a i {
+    background-color: rgb(83, 78, 78);
+    padding: 8px 5px;
+    border-radius: 8px;
+
+}
+
+#connects i:hover {
+    transform: translateY(-2px);
+    transition: 0.2s;
+    background-color: #03a1bc;
+}
+
+
+/* COPYRIGHT */
+
+#last {
+    text-align: center;
+    padding: 20px;
+    /* background-color: #111827; */
+    background-color: #1d232c;
+
+    color: white;
+    font-size: larger;
+}
+

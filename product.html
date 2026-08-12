@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - VR-TECH</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="icon" href="img/LOGO1.png">
+    <link rel="stylesheet" href="css/pages.css?v=msok1nd8">
+    <link rel="stylesheet" href="css/common.css?v=msowg3ev">
+
+</head>
+
+<body>
+
+    <!-- NAV-BAR -->
+    <div class="nav">
+        <nav>
+            <div class="nav-left">
+                <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+
+                <a class="brand" href="Home.html">
+                    <img src="img/LOGO1.png" alt="VR-TECH logo">
+                    <h1>VR-TECH</h1>
+                </a>
+            </div>
+
+            <div class="search-wrap">
+                <input id="sr" type="text" placeholder="Search for products, brands and more" aria-label="Search">
+                <button type="button" id="search-clear" aria-label="Clear search" hidden>×</button>
+            </div>
+
+            <div id="iconnames">
+<div class="iname">
+                    <a href="Home.html" class="iname-link" id="home"><i class="fa-solid fa-house"></i><span>HOME</span></a>
+                </div>
+
+<div class="iname">
+                    <a href="search.html" class="iname-link"><i class="fa-solid fa-magnifying-glass"></i><span>SHOP</span></a>
+                </div>
+
+<div class="iname">
+                    <a href="wishlist.html" class="iname-link"><i class="fa-solid fa-heart"></i><span>WISHLIST</span><span id="wishlist-badge" class="badge" hidden></span></a>
+                </div>
+
+<div class="iname">
+                    <a href="Cart.html" class="iname-link"><i class="fa-solid fa-cart-arrow-down"></i><span>CART</span><span id="cart-badge" class="badge" hidden></span></a>
+                </div>
+
+<div class="iname">
+                    <a href="login.html" class="iname-link" id="login-link"><i class="fa-solid fa-arrow-right-to-bracket" id="login-link-icon"></i><span id="login-label">LOGIN</span></a>
+                </div>
+
+<div class="iname">
+                    <a href="account.html" class="iname-link" id="account-link"><i class="fa-solid fa-user"></i><span id="account-label">PROFILE</span></a>
+                </div>
+        </div>
+    </nav>
+    </div>
+
+    <main class="page">
+
+        <div class="breadcrumb" id="breadcrumb">
+            <a href="Home.html">Home</a>
+            <span> / </span>
+            <a href="#" id="breadcrumb-category">Shop</a>
+            <span> / </span>
+            <span id="breadcrumb-name">Product</span>
+        </div>
+
+        <div id="product-not-found" class="empty-state" style="display:none;">
+            <div class="empty-icon">☹</div>
+            <h2>Product not found</h2>
+            <p>The product you are looking for does not exist.</p>
+            <a href="search.html" class="btn btn-primary">Browse all products</a>
+        </div>
+
+        <div id="product-content" style="display:none;">
+            <div class="product-page">
+
+                <div class="product-gallery">
+                    <div class="gallery-main">
+                        <img id="gallery-main-img" src="" alt="Product image">
+                        <button type="button" class="gallery-nav gallery-prev" id="gallery-prev"
+                            aria-label="Previous image">‹</button>
+                        <button type="button" class="gallery-nav gallery-next" id="gallery-next"
+                            aria-label="Next image">›</button>
+                    </div>
+                    <div class="gallery-thumbs" id="gallery-thumbs"></div>
+                </div>
+
+                <div class="product-info">
+                    <h1 id="p-name"></h1>
+                    <p class="product-meta">Brand: <strong id="p-brand"></strong></p>
+                    <p class="rating-line" id="p-rating"></p>
+                    <p class="price-line">
+                        <span id="p-price"></span>
+                        <del id="p-old-price" style="display:none;"></del>
+                    </p>
+                    <p class="free-delivery" id="p-delivery"></p>
+
+                    <div id="color-section">
+                        <p class="section-label">Color</p>
+                        <div class="chip-row" id="color-chips"></div>
+                    </div>
+
+                    <div id="variant-section">
+                        <p class="section-label">Storage</p>
+                        <div class="chip-row" id="variant-chips"></div>
+                    </div>
+
+                    <div class="qty-row">
+                        <span class="section-label" style="margin:0;">Quantity</span>
+                        <div class="qty-control">
+                            <button type="button" id="qty-minus" aria-label="Decrease quantity">−</button>
+                            <input id="qty-input" type="number" value="1" min="1" max="99" aria-label="Quantity">
+                            <button type="button" id="qty-plus" aria-label="Increase quantity">+</button>
+                        </div>
+                    </div>
+
+                    <div class="action-row">
+                        <button type="button" class="btn btn-primary" id="add-to-cart">Add to Cart</button>
+                        <button type="button" class="btn btn-outline" id="buy-now">Buy Now</button>
+                        <button type="button" class="btn wishlist-toggle" id="wishlist-toggle">♡ Wishlist</button>
+                    </div>
+
+                    <div>
+                        <p class="section-label">About this item</p>
+                        <ul class="about-list" id="p-description"></ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="related">
+                <h2>Related Products</h2>
+                <div class="pbunch" id="related-grid"></div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- BACK-TO-TOP -->
+    <div id="btt">
+        <a href="#breadcrumb">BACK TO TOP</a>
+    </div>
+
+    <!-- FOOTER -->
+        <!-- FOOTER -->
+    <footer>
+        <div class="f" id="frst">
+            <a class="foot-brand" href="Home.html">
+                <img src="img/LOGO1.png" alt="VR-TECH logo">
+                <h2>VR-TECH</h2>
+            </a>
+            <p id="cons">
+                <span class="spa">Your one-stop destination for premium</span> <br>
+                <span class="spa">electronics. Quality products, competitive</span><br>
+                <span>prices, exceptional service.</span>
+            </p>
+            <div id="connects">
+                <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+            </div>
+        </div>
+
+        <div class="f">
+            <h3 class="fh">Shop</h3>
+            <ul>
+                <li><a class="foot" href="Mobiles.html">Mobiles</a></li>
+                <li><a class="foot" href="Laptops.html">Laptops</a></li>
+                <li><a class="foot" href="Watch.html">Watches</a></li>
+                <li><a class="foot" href="Headphones.html">Headphones</a></li>
+                <li><a class="foot" href="Gadgets.html">Gadgets</a></li>
+            </ul>
+        </div>
+
+        <div class="f">
+            <h3 class="fh">Quick Links</h3>
+            <ul>
+                <li><a class="foot" href="search.html">All Products</a></li>
+                <li><a class="foot" href="wishlist.html">Wishlist</a></li>
+                <li><a class="foot" href="Cart.html">Cart</a></li>
+                <li><a class="foot" href="orders.html">Your Orders</a></li>
+                <li><a class="foot" href="account.html">Your Account</a></li>
+            </ul>
+        </div>
+
+        <div class="f">
+            <h3 class="fh">Get to Know Us</h3>
+            <ul>
+                <li><a class="foot" href="#">About VR-TECH</a></li>
+                <li><a class="foot" href="#">Careers</a></li>
+                <li><a class="foot" href="#">Press Releases</a></li>
+                <li><a class="foot" href="#">VR-Science</a></li>
+            </ul>
+        </div>
+
+        <div class="f foot-news">
+            <h3 class="fh">Stay in the Loop</h3>
+            <p>Subscribe for exclusive deals, new arrivals and tech tips.</p>
+            <form class="newsletter-form" onsubmit="event.preventDefault(); this.querySelector('input').value=''; showToast('Subscribed! Watch your inbox for deals');">
+                <input type="email" placeholder="Enter your email" aria-label="Email for newsletter">
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </footer>
+
+    <!-- COPYRIGHT -->
+    <div id="last">
+        <p>© 2026 VR-TECH. All rights reserved.</p>
+        <div class="pay-row" aria-label="Accepted payment methods">
+            <i class="fa-brands fa-cc-visa"></i>
+            <i class="fa-brands fa-cc-mastercard"></i>
+            <i class="fa-brands fa-cc-amex"></i>
+            <i class="fa-brands fa-cc-paypal"></i>
+            <i class="fa-brands fa-cc-diners-club"></i>
+        </div>
+    </div>
+
+    <script src="js/data.js?v=msoolson"></script>
+    <script src="js/app.js?v=msq00qnt"></script>
+    <script src="js/product.js?v=mspx2xpd"></script>
+</body>
+
+</html>

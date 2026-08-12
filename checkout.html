@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - VR-TECH</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="icon" href="img/LOGO1.png">
+    <link rel="stylesheet" href="css/pages.css?v=msok1nd8">
+    <link rel="stylesheet" href="css/common.css?v=msowg3ev">
+
+</head>
+
+<body id="top">
+
+    <!-- NAV-BAR -->
+    <div class="nav">
+        <nav>
+            <div class="nav-left">
+                <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+
+                <a class="brand" href="Home.html">
+                    <img src="img/LOGO1.png" alt="VR-TECH logo">
+                    <h1>VR-TECH</h1>
+                </a>
+            </div>
+
+            <div class="search-wrap">
+                <input id="sr" type="text" placeholder="Search for products, brands and more" aria-label="Search">
+                <button type="button" id="search-clear" aria-label="Clear search" hidden>×</button>
+            </div>
+
+            <div id="iconnames">
+<div class="iname">
+                    <a href="Home.html" class="iname-link" id="home"><i class="fa-solid fa-house"></i><span>HOME</span></a>
+                </div>
+
+<div class="iname">
+                    <a href="search.html" class="iname-link"><i class="fa-solid fa-magnifying-glass"></i><span>SHOP</span></a>
+                </div>
+
+<div class="iname">
+                    <a href="wishlist.html" class="iname-link"><i class="fa-solid fa-heart"></i><span>WISHLIST</span><span id="wishlist-badge" class="badge" hidden></span></a>
+                </div>
+
+<div class="iname">
+                    <a href="Cart.html" class="iname-link"><i class="fa-solid fa-cart-arrow-down"></i><span>CART</span><span id="cart-badge" class="badge" hidden></span></a>
+                </div>
+
+<div class="iname">
+                    <a href="login.html" class="iname-link" id="login-link"><i class="fa-solid fa-arrow-right-to-bracket" id="login-link-icon"></i><span id="login-label">LOGIN</span></a>
+                </div>
+
+<div class="iname">
+                    <a href="account.html" class="iname-link" id="account-link"><i class="fa-solid fa-user"></i><span id="account-label">PROFILE</span></a>
+                </div>
+        </div>
+    </nav>
+    </div>
+
+    <main class="page">
+
+        <div class="breadcrumb">
+            <a href="Home.html">Home</a> <span> / </span> <a href="Cart.html">Cart</a> <span> / </span>
+            <span>Checkout</span>
+        </div>
+
+        <h1 class="page-title">Checkout</h1>
+
+        <div class="checkout-layout">
+
+            <!-- Delivery form -->
+            <form class="checkout-form" id="checkout-form" novalidate>
+                <h2>Delivery Details</h2>
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" placeholder="Your full name">
+                        <span class="field-error"></span>
+                    </div>
+                    <div class="field">
+                        <label for="phone">Mobile Number</label>
+                        <input type="tel" id="phone" placeholder="10-digit mobile number">
+                        <span class="field-error"></span>
+                    </div>
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="you@example.com">
+                        <span class="field-error"></span>
+                    </div>
+                    <div class="field">
+                        <label for="pincode">Pincode</label>
+                        <input type="text" id="pincode" placeholder="6-digit pincode">
+                        <span class="field-error"></span>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="address">Address</label>
+                    <input type="text" id="address" placeholder="House no, street, area">
+                    <span class="field-error"></span>
+                </div>
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="city">City</label>
+                        <input type="text" id="city" placeholder="City">
+                        <span class="field-error"></span>
+                    </div>
+                    <div class="field">
+                        <label for="state">State</label>
+                        <input type="text" id="state" placeholder="State">
+                        <span class="field-error"></span>
+                    </div>
+                </div>
+
+                <h2 style="margin-top:20px;">Payment Method</h2>
+                <p class="step-hint">Demo checkout - no real payment is processed.</p>
+
+                <div class="payment-option" data-payment="COD">
+                    <input type="radio" name="payment" value="Cash on Delivery" id="pay-cod" checked>
+                    <label for="pay-cod"><strong>Cash on Delivery</strong><br>Pay when you receive the order</label>
+                </div>
+
+                <div class="payment-option" data-payment="UPI">
+                    <input type="radio" name="payment" value="UPI" id="pay-upi">
+                    <label for="pay-upi"><strong>UPI</strong><br>Pay via Google Pay, PhonePe, Paytm</label>
+                </div>
+
+                <div class="payment-option" data-payment="Card">
+                    <input type="radio" name="payment" value="Credit / Debit Card" id="pay-card">
+                    <label for="pay-card"><strong>Card</strong><br>Credit or debit card</label>
+                </div>
+            </form>
+
+            <!-- Order summary -->
+            <aside class="checkout-summary">
+                <h2>Order Summary</h2>
+                <div id="checkout-items"></div>
+                <div class="summary-row">
+                    <span>Subtotal</span><span id="co-subtotal">₹0</span>
+                </div>
+                <div class="summary-row discount">
+                    <span>Discount (5%)</span><span id="co-discount">-₹0</span>
+                </div>
+                <div class="summary-row delivery">
+                    <span>Delivery</span><span id="co-delivery">Free</span>
+                </div>
+                <div class="summary-total">
+                    <span>Total</span><span id="co-total">₹0</span>
+                </div>
+                <button type="button" class="btn btn-primary btn-block" id="place-order-btn">
+                    Place Order
+                </button>
+            </aside>
+
+        </div>
+
+    </main>
+
+    <!-- BACK-TO-TOP -->
+    <div id="btt">
+        <a href="#top">BACK TO TOP</a>
+    </div>
+
+    <!-- FOOTER -->
+        <!-- FOOTER -->
+    <footer>
+        <div class="f" id="frst">
+            <a class="foot-brand" href="Home.html">
+                <img src="img/LOGO1.png" alt="VR-TECH logo">
+                <h2>VR-TECH</h2>
+            </a>
+            <p id="cons">
+                <span class="spa">Your one-stop destination for premium</span> <br>
+                <span class="spa">electronics. Quality products, competitive</span><br>
+                <span>prices, exceptional service.</span>
+            </p>
+            <div id="connects">
+                <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+            </div>
+        </div>
+
+        <div class="f">
+            <h3 class="fh">Shop</h3>
+            <ul>
+                <li><a class="foot" href="Mobiles.html">Mobiles</a></li>
+                <li><a class="foot" href="Laptops.html">Laptops</a></li>
+                <li><a class="foot" href="Watch.html">Watches</a></li>
+                <li><a class="foot" href="Headphones.html">Headphones</a></li>
+                <li><a class="foot" href="Gadgets.html">Gadgets</a></li>
+            </ul>
+        </div>
+
+        <div class="f">
+            <h3 class="fh">Quick Links</h3>
+            <ul>
+                <li><a class="foot" href="search.html">All Products</a></li>
+                <li><a class="foot" href="wishlist.html">Wishlist</a></li>
+                <li><a class="foot" href="Cart.html">Cart</a></li>
+                <li><a class="foot" href="orders.html">Your Orders</a></li>
+                <li><a class="foot" href="account.html">Your Account</a></li>
+            </ul>
+        </div>
+
+        <div class="f">
+            <h3 class="fh">Get to Know Us</h3>
+            <ul>
+                <li><a class="foot" href="#">About VR-TECH</a></li>
+                <li><a class="foot" href="#">Careers</a></li>
+                <li><a class="foot" href="#">Press Releases</a></li>
+                <li><a class="foot" href="#">VR-Science</a></li>
+            </ul>
+        </div>
+
+        <div class="f foot-news">
+            <h3 class="fh">Stay in the Loop</h3>
+            <p>Subscribe for exclusive deals, new arrivals and tech tips.</p>
+            <form class="newsletter-form" onsubmit="event.preventDefault(); this.querySelector('input').value=''; showToast('Subscribed! Watch your inbox for deals');">
+                <input type="email" placeholder="Enter your email" aria-label="Email for newsletter">
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </footer>
+
+    <!-- COPYRIGHT -->
+    <div id="last">
+        <p>© 2026 VR-TECH. All rights reserved.</p>
+        <div class="pay-row" aria-label="Accepted payment methods">
+            <i class="fa-brands fa-cc-visa"></i>
+            <i class="fa-brands fa-cc-mastercard"></i>
+            <i class="fa-brands fa-cc-amex"></i>
+            <i class="fa-brands fa-cc-paypal"></i>
+            <i class="fa-brands fa-cc-diners-club"></i>
+        </div>
+    </div>
+
+    <script src="js/data.js?v=msoolson"></script>
+    <script src="js/app.js?v=msq00qnt"></script>
+    <script src="js/checkout.js?v=msq0101y"></script>
+</body>
+
+</html>
