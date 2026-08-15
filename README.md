@@ -1,2 +1,1 @@
-# E-Commerce-Frontend
-E-commerce frontend website by using HTML,CSS, and JavaScript
+Responsive e-commerce frontend built with HTML, CSS, and JavaScript, featuring a modern product-focused UI and user-friendly navigation.
